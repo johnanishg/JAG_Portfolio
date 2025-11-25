@@ -19,13 +19,14 @@ interface Connection {
 
 // Performance detection with GPU check
 const detectDeviceCapability = () => {
-  if (typeof window === 'undefined') return { tier: 'low', hasGPU: false };
-  
-  const isMobile = window.innerWidth <= 768 || 
+  if (typeof window === 'undefined') return { tier: 'low', hasGPU: false, isMobile: false, shouldDisableCanvas: false };
+
+  const isMobile = window.innerWidth <= 768 ||
     /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-  
+
   const cores = (navigator as any).hardwareConcurrency || 2;
-  
+  const memory = (navigator as any).deviceMemory || 4;
+
   // Check for GPU/WebGL support
   let hasGPU = false;
   try {
@@ -35,7 +36,10 @@ const detectDeviceCapability = () => {
   } catch (e) {
     hasGPU = false;
   }
-  
+
+  // Check if device is too low-end for canvas
+  const shouldDisableCanvas = isMobile && (cores <= 2 || memory <= 2 || !hasGPU);
+
   // Determine device tier
   let tier: 'low' | 'medium' | 'high';
   if (isMobile || cores <= 2 || !hasGPU) {
@@ -45,8 +49,8 @@ const detectDeviceCapability = () => {
   } else {
     tier = 'high';
   }
-  
-  return { tier, hasGPU, isMobile };
+
+  return { tier, hasGPU, isMobile, shouldDisableCanvas };
 };
 
 const AIFaceVisual = () => {
@@ -61,7 +65,7 @@ const AIFaceVisual = () => {
   
   // Detect device capability once
   const deviceCapability = useMemo(() => detectDeviceCapability(), []);
-  const { tier, hasGPU } = deviceCapability;
+  const { tier, hasGPU, shouldDisableCanvas } = deviceCapability;
 
   // Adaptive settings based on device tier
   const settings = useMemo(() => {
@@ -115,19 +119,20 @@ const AIFaceVisual = () => {
     // Set canvas size
     const updateCanvasSize = () => {
       if (!canvas) return;
-      
-      const dpr = Math.min(window.devicePixelRatio || 1, tier === 'low' ? 1 : 2);
+
+      // Force DPR 1 on low-end mobile devices
+      const dpr = tier === 'low' ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
-      
+
       // Only update if size actually changed (avoid unnecessary work)
       if (canvas.width !== rect.width * dpr || canvas.height !== rect.height * dpr) {
         canvas.width = rect.width * dpr;
         canvas.height = rect.height * dpr;
-        
-        const ctx = canvas.getContext('2d', { 
+
+        const ctx = canvas.getContext('2d', {
           alpha: true,
-          desynchronized: true,
-          willReadFrequently: false // Optimization hint
+          desynchronized: tier !== 'low',
+          willReadFrequently: false
         });
         if (ctx) {
           ctx.scale(dpr, dpr);
@@ -218,15 +223,15 @@ const AIFaceVisual = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    let ctx = canvas.getContext('2d', { 
+    let ctx = canvas.getContext('2d', {
       alpha: true,
-      desynchronized: true 
+      desynchronized: tier !== 'low'
     });
     if (!ctx) return;
 
     const targetFrameTime = 1000 / settings.targetFPS;
     let connectionUpdateCounter = 0;
-    const connectionUpdateInterval = tier === 'low' ? 30 : tier === 'medium' ? 20 : 15;
+    const connectionUpdateInterval = tier === 'low' ? 60 : tier === 'medium' ? 20 : 15;
     let isVisible = true;
     let isContextLost = false;
 
@@ -405,8 +410,8 @@ const AIFaceVisual = () => {
     };
   }, [settings, tier]);
 
-  // Fallback: If canvas has persistent errors, just show gradient background
-  if (canvasError) {
+  // Fallback: If canvas is disabled on low-end devices or has persistent errors, just show gradient background
+  if (shouldDisableCanvas || canvasError) {
     return (
       <div className="absolute inset-0 pointer-events-none overflow-hidden" style={{ background: 'linear-gradient(to right, rgb(10, 22, 40), rgb(26, 26, 62), rgb(45, 27, 61))' }} />
     );
