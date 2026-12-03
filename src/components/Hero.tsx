@@ -25,10 +25,10 @@ export default function Hero() {
           tooling for PyTorch.
         </p>
         <div className={styles.actions}>
-          <a className="btn btn--ink" href="#projects">
+          <a className="btn btn--ink" href="/projects">
             See my work <ArrowRightIcon />
           </a>
-          <a className="btn" href="#contact">
+          <a className="btn" href="/contact">
             Get in touch
           </a>
         </div>

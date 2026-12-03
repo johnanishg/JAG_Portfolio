@@ -12,7 +12,7 @@ export default function Footer() {
           {profile.company.name}
         </a>
       </p>
-      <a href="#home" className={styles.top}>
+      <a href="/" className={styles.top}>
         Back to top ↑
       </a>
     </footer>

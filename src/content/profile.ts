@@ -15,7 +15,7 @@ export const profile = {
   linkedin: "https://linkedin.com/in/johnanishg",
   siteUrl: "https://johnanishg.innvosols.com",
   company: { name: "InnvoSols Technologies", short: "InnvoSols", url: "https://innvosols.com" },
-  employer: { name: "IT Catalyst", role: "Junior Software Engineer" },
+  employer: { name: "IT Catalyst", role: "Junior Software Engineer", url: "https://itcatalystindia.com" },
   description:
     "Founder of InnvoSols Technologies and Junior Software Engineer at IT Catalyst, Bengaluru. Enterprise ERP & Tally integrations, React Native apps, and open-source GPU memory tooling for PyTorch.",
 };

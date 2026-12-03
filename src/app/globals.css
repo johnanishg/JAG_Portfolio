@@ -84,6 +84,11 @@ section[id] {
   scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
 
+/* Sections get focus when a nav link scrolls to them; no outline around a whole section. */
+section[tabindex="-1"]:focus {
+  outline: none;
+}
+
 .container {
   width: 100%;
   max-width: var(--max);
