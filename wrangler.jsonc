@@ -3,7 +3,11 @@
   "name": "jag-portfolio",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "directory": "./dist"
+  },
+  // Only this path goes to the Worker; the rest of innvosols.com
+  // keeps going to the origin server.
+  "routes": [
+    { "pattern": "innvosols.com/johnanishg*", "zone_name": "innvosols.com" }
+  ]
 }
