@@ -1,0 +1,49 @@
+.band {
+  position: relative;
+  width: 104%;
+  margin-left: -2%;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--yellow);
+  border-block: var(--border);
+  transform: rotate(-1.2deg);
+  padding-block: 1rem;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 40s linear infinite;
+}
+
+.band:hover .track {
+  animation-play-state: paused;
+}
+
+.track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding-right: 1.1rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.1rem, 0.8rem + 1vw, 1.8rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.track span:nth-child(even) {
+  color: var(--coral);
+}
+
+.track b {
+  color: var(--cream);
+  font-weight: 800;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}

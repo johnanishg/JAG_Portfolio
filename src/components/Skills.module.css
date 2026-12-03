@@ -1,0 +1,97 @@
+.section {
+  padding-block: clamp(3rem, 5vw, 5rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.2vw, 2.4rem);
+}
+
+.group,
+.education {
+  padding: 1.4rem 1.5rem 1.6rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.group:hover,
+.education:hover {
+  transform: translate(-0.12rem, -0.12rem);
+  box-shadow: var(--shadow-lift);
+}
+
+.group h3,
+.education h3 {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.group h3 {
+  background: var(--accent);
+  border: var(--border);
+  border-radius: 0.6rem;
+  padding: 0.15rem 0.6rem;
+  transform: rotate(-1.5deg);
+}
+
+.group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.group li {
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.group li:hover {
+  background: var(--accent);
+  transform: rotate(-3deg);
+}
+
+.education {
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: 0.35rem 0.35rem 0 var(--coral);
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+}
+
+.education:hover {
+  box-shadow: 0.55rem 0.55rem 0 var(--coral);
+}
+
+.education h3 {
+  color: var(--yellow);
+  margin-bottom: 0.4rem;
+}
+
+.degree {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.meta {
+  color: color-mix(in srgb, var(--cream) 70%, transparent);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 75rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 44rem) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

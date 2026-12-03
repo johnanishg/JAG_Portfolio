@@ -1,0 +1,26 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 2rem 2.5rem;
+  border-top: var(--border);
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--soft);
+}
+
+.footer a {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.footer p a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.12rem;
+  text-underline-offset: 0.2em;
+}
+
+.top:hover {
+  text-decoration: underline;
+}

@@ -1,105 +1,36 @@
 # JAG Portfolio
 
-A modern, interactive portfolio website built with React, TypeScript, and Tailwind CSS. Features smooth scroll-based navigation, animated transitions, and a beautiful UI inspired by modern design principles.
+Personal site of John Anish G, served at <https://johnanishg.innvosols.com>.
 
-## 🌟 Features
+Built with **Next.js (App Router)**, rendered on the server for every request, and deployed to **Cloudflare Workers** through the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare).
 
-- **Smooth Scroll Navigation**: Intuitive scroll-based section navigation with smooth transitions
-- **Animated Sections**: Beautiful entrance animations and section transitions
-- **Responsive Design**: Fully responsive layout that works on all devices
-- **Interactive UI**: Modern gradient designs and hover effects
-- **Multi-Section Portfolio**: 
-  - Home/Introduction
-  - About Me
-  - Experience
-  - Projects
-  - Skills
-  - Contact
+## Editing content
 
-## 🛠️ Technologies Used
+All text — roles, projects, skills, education, links — lives in [`src/content/profile.ts`](src/content/profile.ts). Change it there; the components read from it.
 
-- **React 18** - UI framework
-- **TypeScript** - Type-safe JavaScript
-- **Vite** - Fast build tool and dev server
-- **Tailwind CSS** - Utility-first CSS framework
-- **Lucide React** - Beautiful icon library
-- **Supabase** - Backend services (for contact form/data storage)
+## Styling rules
 
-## 📋 Prerequisites
+- No `px`. The root font size scales with the viewport (`globals.css`), and everything else is `rem`, `%`, `vw`/`svh`, or `clamp()` of those, so the layout fills any screen size.
+- Plain CSS: global tokens and shared pieces (`.btn`, `.card`, `.tag`, `.hl`) in `src/app/globals.css`, one CSS module per component.
+- Fonts (Bricolage Grotesque, DM Sans) are self-hosted through `next/font`.
 
-- Node.js (v18 or higher)
-- npm or yarn
+## Scripts
 
-## 🚀 Getting Started
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local dev server at http://localhost:3000 |
+| `npm run build` | Full Cloudflare build (runs `next build`, then bundles the Worker into `.open-next/`) |
+| `npm run build:next` | Plain `next build` only |
+| `npm run preview` | Build and run the Worker locally in Cloudflare's runtime |
+| `npm run deploy` | Build and deploy from your machine |
+| `npm run typecheck` | TypeScript check |
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd JAG_Portfolio
-   ```
+## Deployment
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+Cloudflare Workers Builds deploys every push to `main`:
 
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
+- Root directory: `/`
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy` (reads `wrangler.jsonc`, which points at `.open-next/worker.js` and binds the custom domain)
 
-4. **Open your browser**
-   Navigate to `http://localhost:5173` (or the port shown in your terminal)
-
-## 📜 Available Scripts
-
-- `npm run dev` - Start the development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview the production build locally
-- `npm run lint` - Run ESLint to check code quality
-- `npm run typecheck` - Run TypeScript type checking
-
-## 📁 Project Structure
-
-```
-JAG_Portfolio/
-├── public/                 # Static assets
-│   └── WhatsApp Image...   # Portfolio images
-├── src/
-│   ├── App.tsx            # Main application component
-│   ├── main.tsx           # Application entry point
-│   ├── index.css          # Global styles
-│   └── vite-env.d.ts      # Vite type definitions
-├── index.html             # HTML template
-├── package.json           # Project dependencies
-├── tailwind.config.js     # Tailwind CSS configuration
-├── vite.config.ts         # Vite configuration
-└── tsconfig.json          # TypeScript configuration
-```
-
-## 🎨 Customization
-
-- **Colors**: Modify the gradient colors in `App.tsx` and Tailwind classes
-- **Sections**: Update section content in `App.tsx` under each section component
-- **Styling**: Adjust Tailwind utility classes or modify `tailwind.config.js`
-- **Animations**: Customize animation timings and styles in the `getAnimationStyle` function
-
-## 🚢 Building for Production
-
-```bash
-npm run build
-```
-
-The production build will be output to the `dist/` directory, ready for deployment to any static hosting service.
-
-## 📝 License
-
-This project is private and personal.
-
-## 👤 Author
-
-JAG (John A. G.)
-
----
-
-Built with ❤️ using React and TypeScript
+`next` is pinned to `16.4.6`: Next 16.5.0 added a manifest `require` that `@opennextjs/cloudflare` 1.20.19 does not handle, and the page returns 500 in the Worker. Upgrade Next only together with an OpenNext release that supports it, and check with `npm run preview`.

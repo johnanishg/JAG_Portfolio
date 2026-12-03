@@ -1,0 +1,186 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 5vw;
+  align-items: center;
+  /* Fill the first screen, leaving room for the skills strip below. */
+  min-height: calc(100svh - var(--nav-h) - 5.5rem);
+  padding-block: 1.25rem 3rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--mint);
+  border: var(--border);
+  border-radius: 62.5rem;
+  padding: 0.4rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chip:hover {
+  transform: translate(-0.1rem, -0.1rem);
+  box-shadow: 0.2rem 0.2rem 0 var(--ink);
+}
+
+.chip i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.chip svg {
+  width: 1em;
+  height: 1em;
+}
+
+.title {
+  margin-top: 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  /* Limited by height too, so the first screen fits on short laptop screens. */
+  font-size: clamp(2.6rem, min(1rem + 4.6vw, 8.2svh), 7.2rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.lede {
+  margin-top: 1.6rem;
+  max-width: 38rem;
+  font-size: clamp(1.02rem, 0.92rem + 0.35vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.2rem;
+}
+
+.socials {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.socials a:hover {
+  transform: rotate(-8deg) scale(1.06);
+  background: var(--yellow);
+}
+
+.socials svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.card {
+  position: relative;
+  justify-self: center;
+  /* Also capped by height so the card and its stickers fit short screens. */
+  width: min(100%, 26rem, 50svh);
+  background: var(--lilac);
+  border: var(--border);
+  border-radius: 1.6rem;
+  padding: 1rem;
+  box-shadow: 0.6rem 0.6rem 0 var(--ink);
+  transform: rotate(-2.5deg);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: rotate(-1deg);
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 28%;
+  border: var(--border);
+  border-radius: 1.1rem;
+}
+
+.name {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.sticker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: var(--border);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.founder {
+  top: -1.2rem;
+  right: -2.4rem;
+  width: 8rem;
+  height: 8rem;
+  padding: 1rem;
+  border-radius: 50%;
+  background: var(--coral);
+  font-size: 1rem;
+  transform: rotate(12deg);
+}
+
+.job {
+  bottom: 4.5rem;
+  left: -3rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.8rem;
+  background: var(--yellow);
+  font-size: 0.95rem;
+  box-shadow: 0.25rem 0.25rem 0 var(--ink);
+  transform: rotate(-8deg);
+}
+
+@media (max-width: 60rem) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    min-height: 0;
+    padding-block: 1.5rem 3.5rem;
+  }
+  .card {
+    width: 80%;
+  }
+  .founder {
+    width: 6.4rem;
+    height: 6.4rem;
+    right: -1.4rem;
+    font-size: 0.82rem;
+  }
+  .job {
+    left: -1.2rem;
+    font-size: 0.85rem;
+  }
+}
