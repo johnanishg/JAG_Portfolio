@@ -277,7 +277,7 @@ function App() {
                    zIndex: 10,
                    marginTop: '0.5rem'
                  }}>
-                AI & Machine Learning Engineer
+                Junior Software Engineer & AI/ML Specialist
               </p>
               <div className={`flex justify-center space-x-6 mb-12 ${hasLoaded ? 'slide-up-fade' : ''}`}
                    style={{ 
@@ -338,8 +338,8 @@ function App() {
             ...getAnimationStyle(1)
           }}
         >
-          <div className="h-full flex items-center justify-center px-6 overflow-y-auto scrollbar-hide relative">
-            <div className="max-w-5xl mx-auto w-full relative z-10">
+          <div className="h-full flex pt-28 pb-12 px-6 overflow-y-auto scrollbar-hide relative">
+            <div className="max-w-5xl mx-auto my-auto w-full relative z-10">
               <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-6 text-center bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent ${
                 activeSection === 1 ? 'section-title-animate title-glow-pulse' : ''
               }`}>
@@ -352,15 +352,49 @@ function App() {
                 animationDelay: activeSection === 1 ? '0.6s' : '0s'
               }}>
                 <p className="text-lg text-gray-300 leading-relaxed mb-6">
-                  AI & Machine Learning Engineering student with hands-on experience in predictive modeling, computer vision, and
-                  full-stack development. I've developed automobile prognostic systems using ML algorithms and Raspberry Pi
-                  integration, demonstrating my ability to bridge hardware and software solutions.
+                  Junior Software Engineer and AI/ML Specialist with hands-on experience in building full-stack enterprise
+                  applications, high-performance hardware-accelerated memory offloading tools, and predictive ML models.
                 </p>
                 <p className="text-lg text-gray-300 leading-relaxed">
-                  Proficient in Python, TensorFlow, PyTorch with demonstrated leadership in hackathon competitions.
-                  Winner of technical hackathons and experienced in building AI-powered applications with TTS/STT integration.
-                  I'm passionate about creating intelligent systems that solve real-world problems.
+                  Proven track record in developing enterprise ERP, Tally synchronization platforms (DataLynkr & TallyDEx),
+                  open-source deep learning optimization libraries, and computer vision / speech processing systems.
+                  Proficient in Python, C++/CUDA, PyTorch, React, React Native, Node.js, and microservices architecture.
                 </p>
+              </div>
+              <h3 className={`text-xl sm:text-2xl font-bold text-cyan-400 mt-10 mb-4 text-center ${
+                activeSection === 1 ? 'pop-in' : ''
+              }`}
+              style={{
+                animationDelay: activeSection === 1 ? '0.8s' : '0s'
+              }}>
+                Core Competencies
+              </h3>
+              <div className="grid md:grid-cols-3 gap-6">
+                {[
+                  {
+                    title: "Software Engineering",
+                    text: "Full-Stack Web & Mobile Development, Enterprise Integrations (ERP/Tally), RESTful APIs, Microservices, C++/CUDA Acceleration."
+                  },
+                  {
+                    title: "Machine Learning & Systems",
+                    text: "Predictive Modeling, Hardware Offloading, PyTorch, Deep Neural Networks."
+                  },
+                  {
+                    title: "Speech & Vision Processing",
+                    text: "ASR, TTS, Transformer Architectures, Edge ML Deployment."
+                  }
+                ].map((item, index) => (
+                  <div key={index}
+                       className={`bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/15 transition-all duration-500 hover:scale-105 ${
+                         activeSection === 1 ? 'pop-in' : ''
+                       }`}
+                       style={{
+                         animationDelay: activeSection === 1 ? `${1 + index * 0.2}s` : '0s'
+                       }}>
+                    <h4 className="text-lg font-bold text-cyan-400 mb-2">{item.title}</h4>
+                    <p className="text-gray-300 leading-relaxed">{item.text}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -385,39 +419,42 @@ function App() {
               <div className="space-y-8">
                 {[
                   {
-                    role: "AI Application Developer Intern",
-                    company: "IT Catalyst Software Pvt Ltd, Bengaluru",
-                    period: "Oct 2025 - Present",
+                    role: "Junior Software Engineer",
+                    company: "IT Catalyst, Bengaluru",
+                    period: "Apr 2026 – Present",
+                    note: "Software Engineer Intern: Oct 2025 – Apr 2026",
                     points: [
-                      "Building TallyCatalyst along with AI based Dashboard Generator",
-                      "Learning Tally Prime software and understanding the backend of it"
+                      "Engineered DataLynkr, an enterprise ERP and Tally integration platform featuring web dashboards, React Native mobile apps, and local caching microservices for live sales and inventory management",
+                      "Developed and deployed TallyDEx integration pipelines, connecting manufacturer Tally instances with a centralized distributor network to automate purchase orders, invoice generation, ledger reconciliations, and price-list updates",
+                      "Architected a centralized Stock & MRP Label Management System for Tata Motors stockists, automating item master data synchronization and customer code mapping",
+                      "Optimized backend RESTful APIs and data pipelines using Node.js, Next.js, Python, MySQL, and SQLite for high-concurrency enterprise workflows"
                     ]
                   },
                   {
                     role: "Machine Learning Intern",
                     company: "EvolveTech, Bengaluru",
-                    period: "Jun 2025 - Oct 2025",
+                    period: "Jun 2025 – Oct 2025",
                     points: [
-                      "Developing ASR systems using PyTorch for real-time speech transcription",
-                      "Building Transformer-based Grammatical Error Correction models with attention mechanisms",
-                      "Implementing neural Indian Accent TTS systems using XTTS_v2 architectures",
-                      "Creating production ML pipelines and FastAPIs for multi-model AI integration"
+                      "Developed ASR systems using PyTorch for real-time speech transcription",
+                      "Built transformer-based grammar correction models with attention mechanisms",
+                      "Implemented neural Indian Accent TTS systems using XTTS_v2 architectures",
+                      "Created production ML pipelines and FastAPIs for multi-model AI integration"
                     ]
                   },
                   {
                     role: "AI Intern",
                     company: "Skillicon Technologies, Bengaluru",
-                    period: "Nov 2024 - Jun 2025",
+                    period: "Nov 2024 – Jun 2025",
                     points: [
                       "Built automobile prognostic system using Raspberry Pi, CAN module, and ML models for failure prediction",
-                      "Developed Driver Behavior Analysis models using machine learning for automotive safety applications",
-                      "Created Real-Time Vehicle Monitoring solution with predictive maintenance capabilities"
+                      "Developed driver behavior analysis models using machine learning for automotive safety applications",
+                      "Created real-time vehicle monitoring solution with predictive maintenance capabilities"
                     ]
                   },
                   {
                     role: "Python, ML & DS Intern",
                     company: "Teragon, Hassan",
-                    period: "Nov 2023 - Dec 2023",
+                    period: "Nov 2023 – Dec 2023",
                     points: [
                       "Applied machine learning algorithms and statistical analysis in real-world scenarios",
                       "Developed data visualization solutions and gained hands-on ML project experience"
@@ -438,6 +475,7 @@ function App() {
                       <div>
                         <h3 className="text-xl sm:text-2xl font-bold text-cyan-400 mb-1">{job.role}</h3>
                         <p className="text-gray-300 font-semibold">{job.company}</p>
+                        {job.note && <p className="text-sm text-gray-400 mt-1">{job.note}</p>}
                       </div>
                       <span className="text-gray-400 mt-2 md:mt-0">{job.period}</span>
                     </div>
@@ -476,29 +514,40 @@ function App() {
               <div className="grid md:grid-cols-2 gap-8">
                 {[
                   {
-                    title: "MedAlert: AI based medicine alert system",
-                    badge: "Healthcare AI",
-                    description: "Medicine alert system designed for patients and elderly care with multi-platform support",
+                    title: "DataLynkr",
+                    badge: "Enterprise ERP & Tally Integration Platform",
                     points: [
-                      "Built comprehensive medicine alert system with website, Android app, and AOSP-based device",
-                      "Developed multi-language support for English, Kannada, and Hindi with TTS/STT integration",
-                      "Implemented AI-powered voice alerts using Hugging Face transformers for accessibility"
+                      "Architected an end-to-end integration ecosystem bridging Tally accounting software with web dashboards and mobile applications",
+                      "Implemented local database caching microservices using SQLite and Node.js to ensure zero-latency offline operation for multi-stockist operations"
                     ]
                   },
                   {
-                    title: "Stock Market Prediction System",
-                    badge: "Enigma Hackathon Winner",
-                    description: "Won 1st place at Enigma Hackathon, Jyothi Institute of Technology, Bengaluru (Dec 2024)",
+                    title: "TallyDEx",
+                    badge: "Distributor Network Integration System",
                     points: [
-                      "Developed ensemble forecasting system using LSTM and XGBoost for real-time stock price prediction",
-                      "Implemented backtesting framework with technical indicators and sentiment analysis",
-                      "Achieved superior prediction accuracy through hybrid deep learning and gradient boosting approach"
+                      "Built a two-way synchronization middleware connecting manufacturer Tally environments with distributor networks across regions",
+                      "Automated real-time order processing, master catalog price updates, and automated digital ledger reconciliations"
+                    ]
+                  },
+                  {
+                    title: "trainstream",
+                    badge: "Python Deep Learning Memory Library",
+                    points: [
+                      "Developed a high-performance, zero-dependency Python open-source library designed for dynamic GPU/CPU memory offloading and efficient pipeline streaming during deep learning training",
+                      "Optimized memory allocation and buffer management to reduce memory spikes during intensive model fine-tuning"
+                    ]
+                  },
+                  {
+                    title: "adambridge",
+                    badge: "C++/CUDA Acceleration Library",
+                    points: [
+                      "Created a specialized C++/CUDA acceleration library providing hardware-accelerated memory streaming engines for PyTorch model training",
+                      "Minimized GPU VRAM footprint and accelerated multi-threaded tensor computations on local hardware setups"
                     ]
                   },
                   {
                     title: "Shrikaa AI",
                     badge: "English Learning Tool",
-                    description: "AI-powered learning application with advanced NLP capabilities",
                     points: [
                       "Built AI-powered learning application with NLP capabilities and TTS/STT integration",
                       "Implemented custom speech processing models for pronunciation assessment and feedback"
@@ -507,13 +556,19 @@ function App() {
                   {
                     title: "Automobile Prognostic System",
                     badge: "IoT & ML",
-                    description: "Predictive maintenance system for automotive applications",
                     points: [
                       "Designed IoT-based predictive maintenance system with real-time monitoring dashboard",
                       "Integrated ensemble ML algorithms for vehicle diagnostics and behavior analysis"
                     ]
                   },
-                  
+                  {
+                    title: "Stock Market Prediction System",
+                    badge: "ML Forecasting",
+                    points: [
+                      "Developed forecasting system using LSTM, LDC, and Logistic Regression algorithms",
+                      "Created backtesting framework with technical indicators and sentiment analysis"
+                    ]
+                  }
                 ].map((project, index) => {
                   const shouldAnimate = activeSection === 3;
                   return (
@@ -528,10 +583,9 @@ function App() {
                       <h3 className="text-2xl font-bold text-cyan-400 group-hover:text-cyan-300 transition-all duration-300">{project.title}</h3>
                       <ExternalLink className="text-gray-400 group-hover:text-cyan-400 transition-all duration-300 group-hover:scale-125 group-hover:rotate-12" size={20} />
                     </div>
-                    <span className="inline-block bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full text-sm mb-3">
+                    <span className="inline-block bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full text-sm mb-4">
                       {project.badge}
                     </span>
-                    <p className="text-gray-300 mb-4">{project.description}</p>
                     <ul className="space-y-2">
                       {project.points.map((point, i) => (
                         <li key={i} className="text-gray-400 text-sm flex items-start">
@@ -567,26 +621,34 @@ function App() {
               <div className="grid md:grid-cols-2 gap-8">
                 {[
                   {
-                    category: "Programming & Web Development",
-                    skills: ["Python", "Java", "JavaScript", "Node.js", "React.js", "FastAPI", "Streamlit", "Flask", "Full-Stack Development"]
+                    category: "Programming Languages",
+                    skills: ["Python", "C++", "C", "JavaScript", "Node.js", "SQL"]
                   },
                   {
-                    category: "AI/ML & Data Science",
-                    skills: ["PyTorch", "TensorFlow", "Hugging Face Transformers", "Scikit-learn", "Deep Learning", "Computer Vision", "NLP", "ASR Systems", "TTS"]
+                    category: "Frameworks & Web/Mobile",
+                    skills: ["React.js", "React Native", "Next.js", "FastAPI", "Express.js"]
                   },
                   {
-                    category: "Database & Cloud Technologies",
-                    skills: ["MySQL", "MongoDB", "PostgreSQL", "AWS", "GCP", "Docker", "Git"]
+                    category: "AI / ML & Acceleration",
+                    skills: ["PyTorch", "TensorFlow", "CUDA", "Hugging Face Transformers", "Scikit-learn", "XGBoost", "SIMD/AVX-512"]
                   },
                   {
-                    category: "Tools & Platforms",
-                    skills: ["ChatGPT", "Claude", "VS Code", "Cursor", "Warp", "Github Copilot", "Bolt", "Raspberry Pi", "Tableau"]
+                    category: "NLP & Speech",
+                    skills: ["ASR Systems", "Text-to-Speech (XTTS_v2)", "NLTK", "spaCy", "Librosa", "Grammar Correction Models"]
+                  },
+                  {
+                    category: "Databases & Tools",
+                    skills: ["MySQL", "SQLite", "PostgreSQL", "MongoDB", "Git", "Docker", "AWS", "Tableau", "Raspberry Pi"]
                   }
-                ].map((category, index) => {
+                ].map((category, index, all) => {
                   const shouldAnimate = activeSection === 4;
+                  // An odd last card spans both columns so the grid has no gap.
+                  const spanFull = index === all.length - 1 && all.length % 2 === 1;
                   return (
                   <div key={index}
-                       className={`bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/15 transition-all duration-500 hover:scale-105 ${
+                       className={`bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/15 transition-all duration-500 ${
+                         spanFull ? 'md:col-span-2 hover:scale-[1.02]' : 'hover:scale-105'
+                       } ${
                          shouldAnimate ? 'pop-in' : ''
                        }`}
                        style={{
@@ -618,9 +680,9 @@ function App() {
                   <div>
                     <h3 className="text-2xl font-bold text-cyan-400 mb-2">Education</h3>
                     <p className="text-xl text-gray-200 font-semibold mb-1">Bachelor of Engineering in Artificial Intelligence and Machine Learning</p>
-                    <p className="text-gray-300 mb-2">Global Academy of Technology | Nov 2022 - Jul 2026</p>
+                    <p className="text-gray-300 mb-2">Global Academy of Technology, Bengaluru | Nov 2022 – Jul 2026</p>
                     <p className="text-gray-400">CGPA: 7.42 (6 Semesters)</p>
-                    <p className="text-gray-400 mt-2">Relevant Coursework: ML, Deep Learning, NLP, Computer Vision, Neural Networks</p>
+                    <p className="text-gray-400 mt-2">Relevant Coursework: ML, Deep Learning, NLP, Computer Vision, Neural Networks, Systems & Database Design</p>
                   </div>
                 </div>
               </div>
