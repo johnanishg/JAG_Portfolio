@@ -68,7 +68,7 @@ export default function Hero() {
         <span className={`${styles.sticker} ${styles.founder}`}>
           Founder @ {profile.company.short}
         </span>
-        <span className={`${styles.sticker} ${styles.job}`}>Junior SWE @ {profile.employer.name}</span>
+        <span className={`${styles.sticker} ${styles.job}`}>Software Engineer @ {profile.employer.name}</span>
       </figure>
     </section>
   );

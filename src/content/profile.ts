@@ -15,14 +15,14 @@ export const profile = {
   linkedin: "https://linkedin.com/in/johnanishg",
   siteUrl: "https://johnanishg.innvosols.com",
   company: { name: "InnvoSols Technologies", short: "InnvoSols", url: "https://innvosols.com" },
-  employer: { name: "IT Catalyst", role: "Junior Software Engineer", url: "https://itcatalystindia.com" },
+  employer: { name: "IT Catalyst", role: "Software Engineer", url: "https://itcatalystindia.com" },
   description:
-    "Founder of InnvoSols Technologies and Junior Software Engineer at IT Catalyst, Bengaluru. Enterprise ERP & Tally integrations, React Native apps, and open-source GPU memory tooling for PyTorch.",
+    "Founder of InnvoSols Technologies and Software Engineer at IT Catalyst, Bengaluru. Enterprise ERP & Tally integrations, React Native apps, and open-source GPU memory tooling for PyTorch.",
 };
 
 export const about = {
   paragraphs: [
-    "I'm the founder of InnvoSols Technologies and a Junior Software Engineer at IT Catalyst, with hands-on experience building full-stack enterprise applications, high-performance hardware-accelerated memory offloading tools, and predictive ML models.",
+    "I'm the founder of InnvoSols Technologies and a Software Engineer at IT Catalyst, with hands-on experience building full-stack enterprise applications, high-performance hardware-accelerated memory offloading tools, and predictive ML models.",
     "Proven track record in developing enterprise ERP, Tally synchronization and stock management platforms at IT Catalyst (DataLynkr, TallyDEx & Stockist Connect), open-source deep learning optimization libraries, and computer vision / speech processing systems. Proficient in Python, C++/CUDA, PyTorch, React, React Native, Node.js, and microservices architecture.",
   ],
   competencies: [
@@ -68,7 +68,7 @@ export const experience: Role[] = [
     accent: "coral",
   },
   {
-    role: "Junior Software Engineer",
+    role: "Software Engineer",
     org: "IT Catalyst",
     location: "Bengaluru",
     period: "Apr 2026 – Present",
