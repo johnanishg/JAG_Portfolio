@@ -4,6 +4,7 @@
   // Built by `npm run build` (OpenNext), which writes the Worker and its static assets to .open-next/
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
+  // global_fetch_strictly_public is left off: /D needs cf.resolveOverride, which that flag stops.
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": ".open-next/assets",

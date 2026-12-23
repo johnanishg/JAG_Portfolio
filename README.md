@@ -27,7 +27,7 @@ All text — roles, projects, skills, education, links — lives in [`src/conten
 
 ## /D (private page)
 
-`johnanishg.innvosols.com/D` is a separate, password-protected Python app on the cPanel server. [`src/app/D/[[...path]]/route.ts`](src/app/D/[[...path]]/route.ts) passes every `/D` request through to it, so nothing of that app lives in this repository. In cPanel the app stays set up at `johnanishg.innvosols.com/D`; since that name points to this Worker, requests are sent to the cPanel server through `D_ORIGIN_HOST` in `wrangler.jsonc` (a DNS-only record, `mail.innvosols.com`). If that address can't be reached, `/D` shows a short "not available" message.
+`johnanishg.innvosols.com/D` is a separate, password-protected Python app on the cPanel server. [`src/app/D/[[...path]]/route.ts`](src/app/D/[[...path]]/route.ts) passes every `/D` request through to it, so nothing of that app lives in this repository. In cPanel the app stays set up at `johnanishg.innvosols.com/D`; since that name points to this Worker, requests keep that name and are sent to the cPanel server's address through `D_ORIGIN_HOST` in `wrangler.jsonc` (a DNS-only record, `mail.innvosols.com`) using `cf.resolveOverride`. For that, `global_fetch_strictly_public` is left off. If that address can't be reached, `/D` shows a short "not available" message.
 
 ## Deployment
 
