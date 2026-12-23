@@ -103,7 +103,9 @@ async function attempt(way: Way, host: string, origin: string, path: string, req
     const reply = await fetch(url, { ...base, method: request.method, headers, body, redirect: "manual", signal: stop.signal });
     // Every reply from the app carries this header; anything else reached something other than the app.
     const to = reply.headers.get("location");
-    return { reply: reply.headers.has("x-robots-tag") ? reply : null, url, status: `${reply.status}${to ? ">" + to : ""}${reply.headers.get("server") ? "/" + reply.headers.get("server") : ""}` };
+    const ok = reply.headers.has("x-robots-tag");
+    const said = ok || reply.status < 400 ? "" : " [" + (await reply.text()).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 160).replace(/[^\x20-\x7e]/g, "") + "]";
+    return { reply: ok ? reply : null, url, status: `${reply.status}${to ? ">" + to : ""}${said}` };
   } catch (e) {
     return { reply: null, url, status: e instanceof Error ? e.name : "error" };
   } finally {
