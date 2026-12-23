@@ -29,29 +29,24 @@ type Way = { name: string; url: (host: string, origin: string, path: string) => 
 // Ways of reaching the app, tried in order until one answers; the one that works is remembered.
 const WAYS: Way[] = [
   {
-    name: "https-www-override",
-    url: (host, _origin, path) => `https://www.${host}${path}`,
+    name: "https-override",
+    url: (host, _origin, path) => `https://${host}${path}`,
     init: (_host, origin) => ({ cf: { resolveOverride: origin } }) as RequestInit,
   },
   {
-    name: "http-www-override",
-    url: (host, _origin, path) => `http://www.${host}${path}`,
-    init: (_host, origin) => ({ cf: { resolveOverride: origin } }) as RequestInit,
-  },
-  {
-    name: "https-www-host",
+    name: "https-host",
     url: (_host, origin, path) => `https://${origin}${path}`,
-    init: (host) => ({ headers: { host: `www.${host}` } }),
+    init: (host) => ({ headers: { host } }),
+  },
+  {
+    name: "http-host",
+    url: (_host, origin, path) => `http://${origin}${path}`,
+    init: (host) => ({ headers: { host } }),
   },
   {
     name: "http-www-host",
     url: (_host, origin, path) => `http://${origin}${path}`,
     init: (host) => ({ headers: { host: `www.${host}` } }),
-  },
-  {
-    name: "https-override",
-    url: (host, _origin, path) => `https://${host}${path}`,
-    init: (_host, origin) => ({ cf: { resolveOverride: origin } }) as RequestInit,
   },
 ];
 let known: number | null = null;
