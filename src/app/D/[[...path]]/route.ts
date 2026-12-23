@@ -29,19 +29,29 @@ type Way = { name: string; url: (host: string, origin: string, path: string) => 
 // Ways of reaching the app, tried in order until one answers; the one that works is remembered.
 const WAYS: Way[] = [
   {
-    name: "https-override",
-    url: (host, _origin, path) => `https://${host}${path}`,
+    name: "https-www-override",
+    url: (host, _origin, path) => `https://www.${host}${path}`,
     init: (_host, origin) => ({ cf: { resolveOverride: origin } }) as RequestInit,
   },
   {
-    name: "https-host",
-    url: (_host, origin, path) => `https://${origin}${path}`,
-    init: (host) => ({ headers: { host } }),
+    name: "http-www-override",
+    url: (host, _origin, path) => `http://www.${host}${path}`,
+    init: (_host, origin) => ({ cf: { resolveOverride: origin } }) as RequestInit,
   },
   {
-    name: "http-host",
+    name: "https-www-host",
+    url: (_host, origin, path) => `https://${origin}${path}`,
+    init: (host) => ({ headers: { host: `www.${host}` } }),
+  },
+  {
+    name: "http-www-host",
     url: (_host, origin, path) => `http://${origin}${path}`,
-    init: (host) => ({ headers: { host } }),
+    init: (host) => ({ headers: { host: `www.${host}` } }),
+  },
+  {
+    name: "https-override",
+    url: (host, _origin, path) => `https://${host}${path}`,
+    init: (_host, origin) => ({ cf: { resolveOverride: origin } }) as RequestInit,
   },
 ];
 let known: number | null = null;
@@ -97,7 +107,8 @@ async function attempt(way: Way, host: string, origin: string, path: string, req
   try {
     const reply = await fetch(url, { ...base, method: request.method, headers, body, redirect: "manual", signal: stop.signal });
     // Every reply from the app carries this header; anything else reached something other than the app.
-    return { reply: reply.headers.has("x-robots-tag") ? reply : null, url, status: String(reply.status) };
+    const to = reply.headers.get("location");
+    return { reply: reply.headers.has("x-robots-tag") ? reply : null, url, status: `${reply.status}${to ? ">" + to : ""}${reply.headers.get("server") ? "/" + reply.headers.get("server") : ""}` };
   } catch (e) {
     return { reply: null, url, status: e instanceof Error ? e.name : "error" };
   } finally {
