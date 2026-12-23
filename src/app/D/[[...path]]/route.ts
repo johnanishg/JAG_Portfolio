@@ -93,7 +93,15 @@ async function proxy(request: Request): Promise<Response> {
 
   // Every reply from the app carries this header. Without it something else answered
   // (for example the server's own error page while the app can't start), so show nothing of it.
-  if (!reply.headers.has("x-robots-tag")) return unavailable();
+  // With the header x-d-why: 1, the reply's status and opening text are shown, to find out why.
+  if (!reply.headers.has("x-robots-tag")) {
+    if (request.headers.get("x-d-why") !== "1") return unavailable();
+    const text = (await reply.text()).replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    return new Response(`${reply.status} ${reply.headers.get("server") || ""}\n${text.slice(0, 600)}`, {
+      status: 502,
+      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" },
+    });
+  }
 
   const out = new Headers();
   reply.headers.forEach((value, name) => {
