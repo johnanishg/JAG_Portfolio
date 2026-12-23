@@ -2,15 +2,19 @@
 // opens at johnanishg.innvosols.com/D. That app keeps its own password and serves its own
 // files; nothing of it is stored in this repository.
 //
-// D_UPSTREAM (wrangler.jsonc "vars") is where that app runs. Its path must end in /D, because
-// the app's page links to /D/media. This site never uses a trailing slash, so the app's
-// /D/ is shown here as /D, and its redirects and login cookie are adjusted to match.
+// In cPanel the app is set up at johnanishg.innvosols.com/D, but that name points to this
+// Worker, so the request is sent to the cPanel server's address (D_ORIGIN_HOST in
+// wrangler.jsonc, a DNS-only record such as mail.innvosols.com) while still asking for
+// johnanishg.innvosols.com. This site never uses a trailing slash, so the app's /D/ is
+// shown here as /D, and its redirects and login cookie are adjusted to match.
 
 export const dynamic = "force-dynamic";
 
 const PUBLIC_BASE = "/D";
-const FALLBACK_UPSTREAM = "https://d.innvosols.com/D";
+const FALLBACK_ORIGIN_HOST = "mail.innvosols.com";
 const COOKIE = "ascii_art"; // the app's login cookie; no other cookie is passed on
+const HOP = "x-d-proxy-hop"; // marks our own requests, so a request that comes back here stops
+const WAIT_MS = 10000;
 
 // Request headers the app uses. Everything else stays here.
 const PASS_ON = ["accept", "content-type", "range", "if-range", "if-none-match", "user-agent"];
@@ -20,24 +24,40 @@ const DROP = new Set([
   "server", "alt-svc", "nel", "report-to", "x-powered-by",
 ]);
 
-function upstreamBase(): URL {
-  const raw = (process.env.D_UPSTREAM || FALLBACK_UPSTREAM).replace(/\/+$/, "");
-  return new URL(raw + "/");
-}
+type Way = { name: string; url: (host: string, origin: string, path: string) => string; init: (host: string, origin: string) => RequestInit };
 
-// /D -> <upstream>/D/, /D/media -> <upstream>/D/media
-function upstreamUrl(request: URL, base: URL): URL {
+// Ways of reaching the app, tried in order until one answers; the one that works is remembered.
+const WAYS: Way[] = [
+  {
+    name: "https-override",
+    url: (host, _origin, path) => `https://${host}${path}`,
+    init: (_host, origin) => ({ cf: { resolveOverride: origin } }) as RequestInit,
+  },
+  {
+    name: "https-host",
+    url: (_host, origin, path) => `https://${origin}${path}`,
+    init: (host) => ({ headers: { host } }),
+  },
+  {
+    name: "http-host",
+    url: (_host, origin, path) => `http://${origin}${path}`,
+    init: (host) => ({ headers: { host } }),
+  },
+];
+let known: number | null = null;
+
+// /D -> /D/, /D/media -> /D/media
+function upstreamPath(request: URL): string {
   const rest = request.pathname.slice(PUBLIC_BASE.length).replace(/^\/+/, "");
-  const url = new URL(rest, base);
-  url.search = request.search;
-  return url;
+  return `${PUBLIC_BASE}/${rest}${request.search}`;
 }
 
-// <upstream>/D/ -> /D, <upstream>/D/x -> /D/x
-function publicPath(location: string, base: URL): string {
-  const to = new URL(location, base);
-  if (to.origin !== base.origin || !to.pathname.startsWith(base.pathname)) return PUBLIC_BASE;
-  const rest = to.pathname.slice(base.pathname.length);
+// /D/ -> /D, /D/x -> /D/x; anything else -> /D
+function publicPath(location: string, from: string): string {
+  const to = new URL(location, from);
+  const base = `${PUBLIC_BASE}/`;
+  if (!to.pathname.startsWith(base)) return PUBLIC_BASE;
+  const rest = to.pathname.slice(base.length);
   return (rest ? `${PUBLIC_BASE}/${rest}` : PUBLIC_BASE) + to.search;
 }
 
@@ -47,22 +67,21 @@ function onlyAppCookie(header: string | null): string | null {
   return mine.length ? mine.join("; ") : null;
 }
 
-function unavailable(): Response {
+function unavailable(tried: string): Response {
   return new Response("This page isn't available right now.", {
     status: 502,
     headers: {
       "content-type": "text/plain; charset=utf-8",
       "cache-control": "no-store",
       "x-robots-tag": "noindex, nofollow, noarchive",
+      "x-d-tried": tried,
     },
   });
 }
 
-async function proxy(request: Request): Promise<Response> {
-  const base = upstreamBase();
-  const target = upstreamUrl(new URL(request.url), base);
-
-  const headers = new Headers();
+async function attempt(way: Way, host: string, origin: string, path: string, request: Request, body: ArrayBuffer | undefined) {
+  const base = way.init(host, origin);
+  const headers = new Headers(base.headers);
   for (const name of PASS_ON) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);
@@ -70,23 +89,44 @@ async function proxy(request: Request): Promise<Response> {
   const cookie = onlyAppCookie(request.headers.get("cookie"));
   if (cookie) headers.set("cookie", cookie);
   headers.set("x-forwarded-proto", "https");
+  headers.set(HOP, "1");
 
-  const hasBody = request.method === "POST";
-  let reply: Response;
+  const url = way.url(host, origin, path);
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), WAIT_MS);
   try {
-    reply = await fetch(target, {
-      method: request.method,
-      headers,
-      body: hasBody ? await request.arrayBuffer() : undefined,
-      redirect: "manual",
-    });
-  } catch {
-    return unavailable();
+    const reply = await fetch(url, { ...base, method: request.method, headers, body, redirect: "manual", signal: stop.signal });
+    // Every reply from the app carries this header; anything else reached something other than the app.
+    return { reply: reply.headers.has("x-robots-tag") ? reply : null, url, status: String(reply.status) };
+  } catch (e) {
+    return { reply: null, url, status: e instanceof Error ? e.name : "error" };
+  } finally {
+    clearTimeout(timer);
   }
+}
 
-  // Every reply from the app carries this header. Without it, the address in D_UPSTREAM
-  // reached something else (for example the site that owns that domain), so show nothing of it.
-  if (!reply.headers.has("x-robots-tag")) return unavailable();
+async function proxy(request: Request): Promise<Response> {
+  if (request.headers.get(HOP)) return new Response("loop", { status: 508 });
+
+  const host = new URL(request.url).host;
+  const origin = process.env.D_ORIGIN_HOST || FALLBACK_ORIGIN_HOST;
+  const path = upstreamPath(new URL(request.url));
+  const body = request.method === "POST" ? await request.arrayBuffer() : undefined;
+
+  const order = known === null ? WAYS.map((_, i) => i) : [known, ...WAYS.map((_, i) => i).filter((i) => i !== known)];
+  const tried: string[] = [];
+  let found: { reply: Response; url: string } | null = null;
+  for (const i of order) {
+    const result = await attempt(WAYS[i], host, origin, path, request, body);
+    tried.push(`${WAYS[i].name}=${result.status}`);
+    if (result.reply) {
+      known = i;
+      found = { reply: result.reply, url: result.url };
+      break;
+    }
+  }
+  if (!found) return unavailable(tried.join(", "));
+  const { reply, url } = found;
 
   const out = new Headers();
   reply.headers.forEach((value, name) => {
@@ -98,10 +138,11 @@ async function proxy(request: Request): Promise<Response> {
     out.delete("content-length");
   }
   const location = reply.headers.get("location");
-  if (location) out.set("location", publicPath(location, base));
+  if (location) out.set("location", publicPath(location, url));
   for (const c of reply.headers.getSetCookie()) {
     out.append("set-cookie", c.replace(/;\s*Path=[^;]*/i, `; Path=${PUBLIC_BASE}`));
   }
+  out.set("x-d-tried", tried.join(", "));
 
   const empty = request.method === "HEAD" || [204, 304].includes(reply.status);
   return new Response(empty ? null : reply.body, { status: reply.status, headers: out });
