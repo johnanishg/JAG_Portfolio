@@ -25,6 +25,10 @@ All text — roles, projects, skills, education, links — lives in [`src/conten
 | `npm run deploy` | Build and deploy from your machine |
 | `npm run typecheck` | TypeScript check |
 
+## /D (private page)
+
+`johnanishg.innvosols.com/D` is a separate, password-protected Python app on the cPanel server. [`src/app/D/[[...path]]/route.ts`](src/app/D/[[...path]]/route.ts) passes every `/D` request through to it, so nothing of that app lives in this repository. Where it runs is `D_UPSTREAM` in `wrangler.jsonc` (its path must end in `/D`). If that address can't be reached, `/D` shows a short "not available" message.
+
 ## Deployment
 
 Cloudflare Workers Builds deploys every push to `main`:

@@ -9,6 +9,11 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "vars": {
+    // Where the private "D" app runs on the cPanel server; johnanishg.innvosols.com/D passes
+    // everything through to it (src/app/D/[[...path]]/route.ts). Its path must end in /D.
+    "D_UPSTREAM": "https://d.innvosols.com/D"
+  },
   // Cloudflare creates the DNS record and certificate for this hostname.
   "routes": [
     { "pattern": "johnanishg.innvosols.com", "custom_domain": true }
